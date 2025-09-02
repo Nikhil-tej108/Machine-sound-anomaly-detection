@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Noise-to-Signal Dashboard</title>
+<link rel="stylesheet" href="/static/css/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<nav class="topnav">
+  <div class="brand">Noise‑to‑Signal</div>
+  <div>
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('recent') }}">Recent</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+</nav>
+<header>
+<h1>Noise‑to‑Signal: Machine Sound Anomaly Detection</h1>
+</header>
+
+
+<main>
+<section class="card">
+<h2>🎙️ Live Mic Test</h2>
+<p>Record a few seconds and let the model classify the sound in real time.</p>
+<div class="controls">
+<button id="btnStart">Start Recording</button>
+<button id="btnStop" disabled>Stop & Predict</button>
+<span id="recordStatus">Idle</span>
+</div>
+<div id="predictResult" class="pill"></div>
+</section>
+
+
+<section class="card">
+<h2>⬆️ Upload WAV</h2>
+<input type="file" id="fileInput" accept="audio/wav" />
+<button id="btnUpload">Upload & Predict</button>
+<div id="uploadResult" class="pill"></div>
+</section>
+
+
+<section class="card">
+<h2>📈 Trends</h2>
+<canvas id="chart"></canvas>
+</section>
+
+
+
+</main>
+
+
+<footer>
+<small>Built for Hackathon · Dataset-driven · Real-time · Predictive</small>
+</footer>
+
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

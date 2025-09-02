@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recent Predictions</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <nav class="topnav">
+    <div class="brand">Noise‑to‑Signal</div>
+    <div>
+      <a href="{{ url_for('index') }}">Dashboard</a>
+      <a href="{{ url_for('recent') }}">Recent</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="card" style="grid-column: 1 / -1;">
+      <h2>🕓 Recent Predictions</h2>
+      <table id="historyTable">
+        <thead>
+          <tr><th>ID</th><th>Timestamp (UTC)</th><th>Label</th><th>Score</th><th>File</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    async function loadHistory() {
+      const res = await fetch('/api/history?limit=200');
+      if (!res.ok) return;
+      const data = await res.json();
+      const tbody = document.querySelector('#historyTable tbody');
+      tbody.innerHTML = '';
+      for (const r of data) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.id}</td>
+          <td>${r.ts}</td>
+          <td>${r.label}</td>
+          <td>${(r.score ?? '').toString().slice(0,6)}</td>
+          <td>${r.filename ?? ''}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+    loadHistory();
+  </script>
+</body>
+</html>
+
+
